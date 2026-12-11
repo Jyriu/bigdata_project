@@ -1,8 +1,8 @@
 # Big Data project — Heures de forte chaleur dans 5 villes françaises (2024-2025)
 
 ## Auteurs
-- NOM1 Prénom1
-- NOM2 Prénom2
+- YEZZA Sami
+- JIREH Jean
 
 ## Prérequis
 - Compte Onyxia, service **Jupyter-pyspark** lancé (Spark et identifiants S3 préconfigurés).
@@ -14,7 +14,7 @@
 - **URL** : https://open-meteo.com/en/docs/historical-weather-api
 - **Licence** : CC BY 4.0
 - **Date de téléchargement** : 2026-12-11
-- **Taille** : 5 CSV, 87 720 lignes, X,XX Mo
+- **Taille** : 5 CSV, 87 720 lignes, 3,37 Mo
 
 ## Problème
 Parmi Paris, Lyon, Marseille, Lille et Toulouse, quelle ville a compté le plus d'heures au-dessus de 30 °C en 2024 et en 2025 ?
