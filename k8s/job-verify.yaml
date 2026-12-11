@@ -1,0 +1,43 @@
+# Job Kubernetes : rejoue la vérification indépendante (03_verify.py) dans un pod dédié.
+# Code injecté par ConfigMap, identifiants S3 par Secret (créés par k8s/run_on_k8s.sh).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: meteo-verify
+  labels: {app: bigdata-project}
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: bigdata-project}
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: verify
+          image: python:3.11-slim
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -e
+              echo "=== $(date '+%Y-%m-%d %H:%M:%S') | pod $HOSTNAME | bucket $BUCKET ==="
+              pip install -q --target /tmp/libs duckdb s3fs pandas
+              export PYTHONPATH=/tmp/libs HOME=/tmp
+              cd /code && python 03_verify.py
+          envFrom:
+            - secretRef: {name: meteo-s3-credentials}
+          volumeMounts:
+            - {name: code, mountPath: /code}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+      volumes:
+        - name: code
+          configMap: {name: meteo-code}
