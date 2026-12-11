@@ -1,0 +1,12 @@
+controle,nb_lignes
+lignes_brutes,87720
+timestamp_illisible,0
+temperature_nulle,0
+precipitation_nulle,0
+vent_nul,0
+"temperature_hors_plage(-40,50)",0
+precipitation_negative,0
+doublons_ville_heure,0
+trous_serie_horaire,0
+heures_changeant_annee_UTC_vers_Paris,10
+lignes_apres_nettoyage,87715
